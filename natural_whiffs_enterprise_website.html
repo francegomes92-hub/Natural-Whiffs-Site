@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natural Whiffs Enterprise</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body { line-height:1.6; }
+
+    header {
+      background: linear-gradient(90deg, #2e7d32, #66bb6a);
+      color:white;
+      padding:15px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+    }
+
+    nav a {
+      color:white;
+      margin:0 10px;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    nav a:hover { text-decoration:underline; }
+
+    .hero {
+      height:90vh;
+      background:url('natural.jpeg') center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      text-align:center;
+    }
+
+    .hero h1 {
+      font-size:3rem;
+      background:rgba(0,0,0,0.5);
+      padding:20px;
+      border-radius:10px;
+      animation: fadeIn 2s ease-in;
+    }
+
+    section { padding:50px 20px; }
+
+    .products {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap:20px;
+    }
+
+    .card {
+      border:1px solid #ddd;
+      border-radius:10px;
+      padding:20px;
+      text-align:center;
+      transition: transform 0.3s;
+    }
+
+    .card:hover { transform: scale(1.05); }
+
+    .btn {
+      display:inline-block;
+      margin-top:10px;
+      padding:10px 20px;
+      background:#2e7d32;
+      color:white;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    .about, .contact { max-width:800px; margin:auto; text-align:center; }
+
+    form input, form textarea {
+      width:100%;
+      padding:10px;
+      margin:10px 0;
+      border-radius:5px;
+      border:1px solid #ccc;
+    }
+
+    footer {
+      background:#333;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(20px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    @media(max-width:768px){
+      .hero h1 { font-size:2rem; }
+      nav { display:flex; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Natural Whiffs</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Natural Handmade Care for You & Your Family</h1>
+</section>
+
+<section id="products">
+  <h2 style="text-align:center">Our Products</h2>
+  <div class="products">
+    <div class="card">
+      <h3>Body Butters</h3>
+      <p>Rich and nourishing for your skin.</p>
+      <button class="btn">Shop</button>
+    </div>
+    <div class="card">
+      <h3>Oils</h3>
+      <p>Natural oils for hair and body.</p>
+      <button class="btn">Shop</button>
+    </div>
+    <div class="card">
+      <h3>Soaps</h3>
+      <p>Handmade glycerine soaps.</p>
+      <button class="btn">Shop</button>
+    </div>
+    <div class="card">
+      <h3>Diffusers</h3>
+      <p>Freshen your home and car.</p>
+      <button class="btn">Shop</button>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About Us</h2>
+  <p>
+    Natural Whiffs Enterprise is a family-owned business dedicated to creating safe,
+    handmade products using natural ingredients. Our mission is to provide quality,
+    family-friendly skincare and fragrance solutions.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button class="btn" type="submit">Send Message</button>
+  </form>
+  <p id="formMsg"></p>
+</section>
+
+<footer>
+  <p>© 2026 Natural Whiffs Enterprise</p>
+</footer>
+
+<script>
+  function submitForm(e){
+    e.preventDefault();
+    document.getElementById('formMsg').innerText = "Thank you! Your message has been sent.";
+  }
+</script>
+
+</body>
+</html>
